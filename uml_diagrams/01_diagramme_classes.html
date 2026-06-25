@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head><title>Diagramme de Classes - EduLib</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'default',themeVariables:{primaryColor:'#4A90D9',primaryTextColor:'#fff',primaryBorderColor:'#2C5F8A',lineColor:'#333',secondaryColor:'#E8F0FE',tertiaryColor:'#fff'}})</script>
+<style>
+body { background:#f5f5f5; display:flex; justify-content:center; padding:20px; }
+.mermaid { max-width:1200px; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+classDiagram
+    class User {
+        +int id
+        +string name
+        +string email
+        +string password
+        +string role
+        +string division
+        +int year
+        +isDirector() bool
+        +isTrainee() bool
+    }
+
+    class Content {
+        +int id
+        +string title
+        +string body
+        +string pdf_path
+        +string type
+        +string division
+        +int year
+    }
+
+    class Exercise {
+        +int id
+        +string title
+        +string branch
+        +int content_id
+    }
+
+    class Question {
+        +int id
+        +int exercise_id
+        +string text
+        +int points
+    }
+
+    class Answer {
+        +int id
+        +int question_id
+        +string text
+        +bool is_correct
+    }
+
+    class QuizAttempt {
+        +int id
+        +int user_id
+        +int exercise_id
+        +float earned_points
+        +float total_points
+        +float percentage
+        +array answers_json
+    }
+
+    class Favorite {
+        +int id
+        +int user_id
+        +int content_id
+    }
+
+    class LoginEvent {
+        +int id
+        +int user_id
+        +string ip_address
+        +string device
+    }
+
+    class DeviceToken {
+        +int id
+        +int user_id
+        +string token
+        +string platform
+    }
+
+    User "1" --> "*" Favorite : has
+    User "1" --> "*" QuizAttempt : makes
+    User "1" --> "*" LoginEvent : generates
+    User "1" --> "*" DeviceToken : owns
+    Content "1" --> "*" Favorite : has
+    Exercise "1" --> "*" Question : contains
+    Question "1" --> "*" Answer : has
+    Exercise "1" --> "*" QuizAttempt : receives
+    Content "1" --> "*" Exercise : has
+</div>
+</body>
+</html>

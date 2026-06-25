@@ -1,0 +1,11 @@
+body {
+    display: flex;
+    background:scroll;
+    align-items: center;
+    justify-content: center;
+}
+form{
+    display: block ;
+    background-origin: padding-box;
+    
+}

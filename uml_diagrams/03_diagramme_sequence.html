@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head><title>Diagramme de Séquence - Soumission Quiz - EduLib</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'default',themeVariables:{primaryColor:'#E67E22',primaryTextColor:'#fff',primaryBorderColor:'#CA6F1E',lineColor:'#333',secondaryColor:'#FDEBD0',tertiaryColor:'#fff'}})</script>
+<style>
+body { background:#f5f5f5; display:flex; justify-content:center; padding:20px; }
+.mermaid { max-width:1200px; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+---
+title: Diagramme de Séquence - Soumission d'un Quiz
+---
+sequenceDiagram
+    actor Stagiaire
+    participant App as App Mobile (Flutter)
+    participant API as API Laravel
+    participant DB as Base de Données MySQL
+    
+    Stagiaire->>App: Ouvrir la liste des exercices
+    App->>API: GET /exercises
+    API->>DB: SELECT * FROM exercises
+    DB-->>API: Liste des exercices
+    API-->>App: JSON (exercices)
+    App-->>Stagiaire: Afficher les exercices
+    
+    Stagiaire->>App: Sélectionner un exercice
+    App->>API: GET /contents/{id}/quiz
+    API->>DB: SELECT * FROM questions WHERE exercise_id = ?
+    DB-->>API: Questions + Réponses
+    API-->>App: JSON (questions + réponses)
+    App-->>Stagiaire: Afficher le quiz
+    
+    Stagiaire->>App: Répondre aux questions
+    Stagiaire->>App: Soumettre le quiz
+    
+    App->>API: POST /quizzes/{id}/submit
+    Note over API: Calcul du score<br/>et du pourcentage
+    API->>DB: INSERT INTO quiz_attempts
+    DB-->>API: Confirmation
+    API-->>App: JSON (score, pourcentage)
+    App-->>Stagiaire: Afficher le résultat
+</div>
+</body>
+</html>

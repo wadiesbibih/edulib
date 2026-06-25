@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head><title>Diagramme de Cas d'Utilisation - EduLib</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:'default',themeVariables:{primaryColor:'#27AE60',primaryTextColor:'#fff',primaryBorderColor:'#1E8449',lineColor:'#333',secondaryColor:'#E8F8F0',tertiaryColor:'#fff'}})</script>
+<style>
+body { background:#f5f5f5; display:flex; justify-content:center; padding:20px; }
+.mermaid { max-width:1200px; }
+.mainActor { font-weight:bold; }
+</style>
+</head>
+<body>
+<div class="mermaid">
+---
+title: Diagramme de Cas d'Utilisation - EduLib
+---
+flowchart TB
+    subgraph Systeme["Système EduLib"]
+        direction TB
+        
+        subgraph Auth["Gestion Authentification"]
+            A1["S'inscrire"]
+            A2["Se connecter"]
+            A3["Se déconnecter"]
+            A4["Modifier son profil"]
+        end
+        
+        subgraph Content["Gestion Contenus"]
+            B1["Consulter les cours"]
+            B2["Consulter les livres"]
+            B3["Télécharger PDF"]
+            B4["Ajouter aux favoris"]
+            B5["Supprimer des favoris"]
+        end
+        
+        subgraph Quiz["Gestion Quiz"]
+            C1["Voir les exercices"]
+            C2["Passer un quiz"]
+            C3["Voir les résultats"]
+        end
+        
+        subgraph Director["Administration"]
+            D1["Gérer les contenus"]
+            D2["Gérer les cours"]
+            D3["Voir les stagiaires"]
+            D4["Voir activité stagiaires"]
+        end
+    end
+    
+    Trainee(("Stagiaire"))
+    DirectorActor(("Directeur"))
+    
+    Trainee --> A1
+    Trainee --> A2
+    Trainee --> A3
+    Trainee --> A4
+    Trainee --> B1
+    Trainee --> B2
+    Trainee --> B3
+    Trainee --> B4
+    Trainee --> B5
+    Trainee --> C1
+    Trainee --> C2
+    Trainee --> C3
+    
+    DirectorActor --> A2
+    DirectorActor --> A3
+    DirectorActor --> A4
+    DirectorActor --> D1
+    DirectorActor --> D2
+    DirectorActor --> D3
+    DirectorActor --> D4
+    DirectorActor --> B1
+    DirectorActor --> B2
+    DirectorActor --> B3
+</div>
+</body>
+</html>
